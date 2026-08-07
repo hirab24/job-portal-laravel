@@ -1,59 +1,118 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Job Portal — Laravel
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A full-stack job portal web application built with Laravel. Candidates can build resumes and apply for jobs, while employers can post jobs and manage applicants — all with role-based access control.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### For Candidates
+- Register/login as a candidate
+- Browse and search available jobs (by title, category, job type)
+- View detailed job listings
+- Apply to jobs with one click
+- Track application status (Pending / Accepted / Rejected) on the "My Applications" page
+- Build a resume online (summary, education, experience, skills) or upload a ready-made PDF resume
+- Manage multiple saved resumes
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### For Employers
+- Register/login as an employer
+- Set up a company profile (name, description, address, website)
+- Post new job listings (title, description, category, location, salary, job type, deadline)
+- Edit or delete their own job postings
+- View applicants for each job posting
+- Accept or reject applications
+- Dashboard with quick stats (jobs posted, total applicants, pending reviews, accepted candidates)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Security
+- Role-based access control (candidate vs employer) enforced via custom middleware
+- Employers can only manage their own jobs and view applicants for their own listings
+- Only candidates can apply to jobs
+- Form validation on all inputs
 
-## Learning Laravel
+## Tech Stack
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- **Backend:** Laravel 12, PHP 8.2
+- **Frontend:** Blade Templates with custom CSS
+- **Authentication:** Laravel Breeze
+- **Database:** MySQL
+- **File Storage:** Laravel's local filesystem (for resume PDF uploads)
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Database Structure
 
-## Laravel Sponsors
+| Table | Description |
+|---|---|
+| `users` | Stores all users with a `role` column (`candidate` or `employer`) |
+| `companies` | Employer company profiles |
+| `candidate_profiles` | Extended candidate profile info |
+| `jobs` | Job listings posted by employers |
+| `resumes` | Candidate resumes (builder fields or uploaded PDF) |
+| `applications` | Job applications linking candidates to jobs, with status tracking |
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Installation
 
-### Premium Partners
+1. Clone the repository
+   ```bash
+   git clone https://github.com/hirab24/job-portal-laravel.git
+   cd job-portal-laravel
+   ```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+2. Install PHP dependencies
+   ```bash
+   composer install
+   ```
 
-## Contributing
+3. Install JS dependencies
+   ```bash
+   npm install
+   npm run build
+   ```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+4. Copy the environment file and generate an app key
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-## Code of Conduct
+5. Configure your database in `.env`
+   ```
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=job_portal
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+6. Run migrations
+   ```bash
+   php artisan migrate
+   ```
 
-## Security Vulnerabilities
+7. Create the storage symlink (needed for resume PDF uploads)
+   ```bash
+   php artisan storage:link
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+8. Serve the application
+   ```bash
+   php artisan serve
+   ```
+
+9. Visit `http://127.0.0.1:8000`
+
+## Usage
+
+1. Register as either a **Candidate** or an **Employer**
+2. **Employers:** complete your company profile, then post jobs from the dashboard
+3. **Candidates:** browse jobs, build or upload a resume, and apply
+4. Employers can review applicants and update their status from the job's "Applicants" page
+
+## Roadmap / Possible Improvements
+
+- Email notifications when application status changes
+- Job categories as a dedicated filterable table
+- Admin panel for managing all users and jobs
+- Advanced resume PDF generation from builder fields
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is open-sourced software for learning/portfolio purposes.
